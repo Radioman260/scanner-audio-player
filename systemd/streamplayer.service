@@ -1,7 +1,8 @@
 [Unit]
-StartLimitIntervalSec=0
 Description=FFmpeg Network Audio Stream Player
-After=network.target
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
 
 [Service]
 Type=simple
@@ -9,8 +10,6 @@ User=radioman
 ExecStart=/bin/bash /usr/local/bin/playstream.sh
 Restart=always
 RestartSec=5
-StartLimitBurst=5
-StartLimitIntervalSec=60
 StandardOutput=append:/home/radioman/vlc.log
 StandardError=append:/home/radioman/vlc.log
 
