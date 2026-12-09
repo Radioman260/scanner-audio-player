@@ -65,8 +65,20 @@ sudo systemctl status streamplayer.service
 
 ## 📝 Notes
 
-The systemd service automatically reconnects if the stream drops.
+- The script is designed to run reliably 24/7 on Raspberry Pi hardware.
+- Audio output defaults to the Raspberry Pi headphone jack (ALSA).
+- **Stream recovery:**
+  - ffmpeg exits after 15 seconds of no data (`-rw_timeout`), so a stalled stream can't hang silently.
+  - It retries a dropped connection for up to 30 seconds before exiting.
+  - systemd restarts it every 5 seconds and never gives up (`StartLimitIntervalSec=0`).
 
-Audio output defaults to the Raspberry Pi headphone jack.
+## 🖥️ Requirements & OS notes
 
-The script is designed to run reliably 24/7 on Raspberry Pi hardware.
+- Works on Raspberry Pi OS Buster, Bullseye, Bookworm, and newer.
+- The **standard version** (`playstream.sh`) uses ALSA and needs no sound server.
+- The **Bluetooth version** (`bluetooth-version/`) outputs through PulseAudio, so it needs a sound server:
+  - Bullseye and older: PulseAudio (included on desktop images).
+  - Bookworm and newer: PipeWire with `pipewire-pulse` (included on desktop images).
+  - **Lite images have neither.** Install one first:
+    `sudo apt install pipewire pipewire-pulse wireplumber libspa-0.2-bluetooth`
+- In the Bluetooth version, a failed speaker connect at startup won't block the stream from starting.
