@@ -91,8 +91,7 @@ journalctl -u streamplayer -f             # live log (Ctrl+C to exit)
   - systemd restarts it every 5 seconds and never gives up (`StartLimitIntervalSec=0`).
 
 ## 🖥️ Requirements & OS notes
-
-- Works on Raspberry Pi OS Buster, Bullseye, Bookworm, and newer.
+- Tested on Bookworm; expected to work on Buster, Bullseye, and newer releases (nothing in it is Bookworm-specific).
 - The **standard version** (`playstream.sh`) uses ALSA and needs no sound server.
 - The **Bluetooth version** (`bluetooth-version/`) outputs through PulseAudio, so it needs a sound server:
   - Bullseye and older: PulseAudio (included on desktop images).
