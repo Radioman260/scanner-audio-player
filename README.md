@@ -27,41 +27,59 @@ It was designed for **scanner radio feeds**, but works for any HTTP MP3 stream.
 
 ---
 
-## 📦 Installation (One Command)
+## 📦 Installation
+
+1. Download the project:
 
 ```bash
 git clone https://github.com/Radioman260/scanner-audio-player.git
 cd scanner-audio-player
+```
+
+2. **Set your stream URL before installing.** Open `playstream.sh`:
+
+```bash
+nano playstream.sh
+```
+
+Find this line:
+
+```bash
+STREAM_URL="http://192.168.0.45:5000/stream"
+```
+
+Change it to your server's IP and port:
+
+```bash
+STREAM_URL="http://YOUR_SERVER_IP:PORT/stream"
+```
+
+Save (Ctrl+O, Enter) and exit (Ctrl+X).
+
+3. Run the installer:
+
+```bash
 chmod +x install.sh
 ./install.sh
+```
 
-## ⚙️ Configuration
+The installer sets up the service to run as your user automatically and starts it right away. It also starts on every boot.
 
-Open playstream.sh in a text editor:
+## ⚙️ Changing the stream URL later
 
-nano ~/scanner-audio-player/playstream.sh
+The installer copies the script to `/usr/local/bin`, so edit that copy and restart:
 
+```bash
+sudo nano /usr/local/bin/playstream.sh
+sudo systemctl restart streamplayer.service
+```
 
-Find the line that contains the stream URL, e.g.:
+## 🔍 Checking on it
 
-STREAM_URL="http://192.168.0.45:5000/stream"
-
-
-Replace it with your server’s IP and port, for example:
-
-STREAM_URL="http://YOUR_SERVER_IP:PORT/stream"
-
-
-Save the file (Ctrl+O in nano) and exit (Ctrl+X).
-
-Start the service (or reboot to start automatically):
-
-sudo systemctl start streamplayer.service
-
-
-To check status:
-
-sudo systemctl status streamplayer.service
+```bash
+systemctl status streamplayer.service     # is it running?
+journalctl -u streamplayer -f             # live log (Ctrl+C to exit)
+```
 
 ## 📝 Notes
 
