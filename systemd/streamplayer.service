@@ -6,7 +6,7 @@ StartLimitIntervalSec=0
 
 [Service]
 Type=simple
-User=radioman
+User=__USER__
 ExecStart=/bin/bash /usr/local/bin/playstream.sh
 Restart=always
 RestartSec=5
