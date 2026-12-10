@@ -10,8 +10,6 @@ User=__USER__
 ExecStart=/bin/bash /usr/local/bin/playstream.sh
 Restart=always
 RestartSec=5
-StandardOutput=append:/home/radioman/vlc.log
-StandardError=append:/home/radioman/vlc.log
 
 [Install]
 WantedBy=multi-user.target
